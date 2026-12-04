@@ -1,0 +1,40 @@
+{
+  "expo": {
+    "name": "Campus Market",
+    "slug": "campus-market",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0F3D5E"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "mx.campus.market"
+    },
+    "android": {
+      "package": "mx.campus.market",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#0F3D5E"
+      },
+      "permissions": [
+        "CAMERA"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    },
+    "extra": {
+      "apiUrl": "http://10.124.119.177:8000/api"
+    },
+    "plugins": [
+      "expo-asset"
+    ]
+  }
+}
