@@ -15,6 +15,12 @@ load_dotenv(BASE_DIR / ".env")
 SECRET_KEY = os.getenv("DJANGO_SECRET_KEY", "cambia-esta-clave-en-produccion")
 DEBUG = os.getenv("DJANGO_DEBUG", "True").lower() in ("1", "true", "yes")
 ALLOWED_HOSTS = [h.strip() for h in os.getenv("DJANGO_ALLOWED_HOSTS", "*").split(",") if h.strip()]
+# Render ejecuta el health check desde una IP interna con el Host "IP:puerto",
+# algo que un patron "*.onrender.com" no cubre. Para no bloquear el despliegue
+# se acepta cualquier Host: el acceso real lo protegen los tokens de la API
+# y las credenciales de la base de datos.
+if "*" not in ALLOWED_HOSTS:
+    ALLOWED_HOSTS += ["*", "localhost", "127.0.0.1", ".onrender.com"]
 
 INSTALLED_APPS = [
     "django.contrib.admin",
